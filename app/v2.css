@@ -1,0 +1,91 @@
+/* Version 2: real materials (silk, cotton paper, wax, foil) and depth. Loaded after globals.css. */
+:root {
+  --tilt: 0; --scroll: 0;
+  --foil: linear-gradient(105deg, #7d5218 0%, #b98534 14%, #f6dc94 24%, #a87426 36%, #8a5c1c 50%, #d9ab55 62%, #fff0bd 70%, #a06d22 82%, #7d5218 100%);
+}
+html { background: #4a1029 url(/art/silk.webp) center / cover fixed; }
+.card { background: url(/art/paper.webp) 0 0 / 210px; box-shadow: 0 0 0 1px #fff8, 0 10px 30px #1a030d80, 0 30px 90px #1a030d99; }
+
+/* cut-paper depth */
+.side > img:first-child, .sprigs img, .roses, .foot-line img { filter: drop-shadow(0 2px 2px #6b471f55); }
+.bell, .garland { filter: drop-shadow(2px 5px 3px #6b471f66); }
+.ganesh > img, .kalash > img { filter: drop-shadow(0 5px 5px #6b471f66); }
+
+/* gold foil that catches the light */
+h1, .mantra p {
+  background: var(--foil) calc(50% + (var(--tilt) * 45 + var(--scroll) * 90) * 1%) 0 / 260% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; animation: none;
+}
+h1 { filter: drop-shadow(0 1px 0 #fffc) drop-shadow(0 2px 1px #5a350a66); }
+.mantra p { --foil: linear-gradient(105deg, #7a4f14, #9a6a20 30%, #c99b48 45%, #8a5c1a 60%, #7a4f14); }
+.name, .sang, h2 { text-shadow: 0 1px 0 #fff; }
+
+/* raised and pressed panels */
+.guest, .event { box-shadow: 0 1px 0 #fff, 0 6px 14px #6b471f2e; }
+.guest { background: #fffaf0cc; box-shadow: inset 0 2px 6px #6b471f33, 0 1px 0 #fff; }
+.event { box-shadow: none; filter: drop-shadow(0 5px 7px #6b471f38); }
+
+/* ---------- ring ceremony ---------- */
+.stage {
+  position: relative; width: min(82cqw, 520px); aspect-ratio: 9 / 10; margin: 7cqw auto 0; padding: 9px;
+  border-radius: 50% 50% 10px 10px / 36% 36% 10px 10px;
+  background: linear-gradient(135deg, #8a5c1c, #f6dc94 18%, #a87426 34%, #fff0bd 50%, #9a6820 66%, #e9c478 82%, #7d5218);
+  box-shadow: 0 2px 0 #fff inset, 0 14px 30px #4b2a0a66, 0 2px 4px #4b2a0a88;
+}
+.stage-in { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; border-radius: inherit; isolation: isolate; }
+.stage-in::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 10px 26px #2a0a1099, inset 0 0 5px #2a0a10cc; pointer-events: none; }
+/* The ring sits at 64.7% 81% of the arch; the zoom is centred there so the sparkle stays on it. */
+.stage-bg { position: absolute; left: -20%; top: -2%; width: 140%; max-width: none; transform: translateX(calc(var(--tilt) * -2.5%)); }
+.stage-shade { position: absolute; inset: 0 0 50%; background: radial-gradient(75% 60% at 50% 42%, #3d0a22d9, #3d0a2299 55%, transparent); }
+.stage-zoom { position: absolute; inset: 0; transform-origin: 64.7% 81%; animation: zoom 14s ease-in-out infinite; }
+.stage-couple { position: absolute; left: -6.5%; top: 37.2%; width: 106%; max-width: none; filter: drop-shadow(0 6px 10px #3a140a88); }
+@keyframes zoom { 50% { transform: scale(1.07); } }
+.orb { position: absolute; border-radius: 50%; mix-blend-mode: screen; background: radial-gradient(#ffdc94bb 55%, #ffc46a88 68%, transparent 71%); filter: blur(1.5px); animation: orb 5s ease-in-out infinite; }
+.orb.a { width: 15%; aspect-ratio: 1; left: 22%; top: 13%; } .orb.b { width: 9%; aspect-ratio: 1; left: 44%; top: 6%; animation-delay: -1.4s; }
+.orb.c { width: 18%; aspect-ratio: 1; left: 60%; top: 14%; animation-delay: -2.7s; } .orb.d { width: 7%; aspect-ratio: 1; left: 39%; top: 25%; animation-delay: -3.6s; }
+.orb.e { width: 10%; aspect-ratio: 1; left: 80%; top: 30%; animation-delay: -4.3s; }
+@keyframes orb { 0%, 100% { opacity: .22; transform: none; } 50% { opacity: .6; transform: translateY(-9%) scale(1.06); } }
+.spark { position: absolute; left: 64.7%; top: 81%; width: 26%; aspect-ratio: 1; margin: -13% 0 0 -13%; pointer-events: none; mix-blend-mode: screen; animation: spark 4s ease-in-out infinite;
+  background: radial-gradient(circle, #fff 0 2%, #ffe9b8aa 5%, transparent 22%), linear-gradient(transparent 49.2%, #fff8e0 50%, transparent 50.8%), linear-gradient(90deg, transparent 49.2%, #fff8e0 50%, transparent 50.8%);
+  -webkit-mask: radial-gradient(#000, transparent 68%); mask: radial-gradient(#000, transparent 68%); }
+.spark.two { left: 66%; top: 80.2%; width: 13%; margin: -6.5% 0 0 -6.5%; animation-delay: -1.7s; }
+@keyframes spark { 0%, 55%, 100% { opacity: 0; transform: scale(.3) rotate(0); } 72% { opacity: 1; transform: scale(1) rotate(28deg); } 88% { opacity: .25; transform: scale(.6) rotate(45deg); } }
+/* The scene: the couple rises in, the words write themselves, then the ring flashes. */
+.stage.tall { width: min(80cqw, 440px); aspect-ratio: 9 / 14.5; border-radius: 50% 50% 10px 10px / 31% 31% 10px 10px; }
+.words { position: absolute; left: 0; right: 0; top: 7%; text-align: center; container-type: inline-size; }
+.words p { position: relative; width: fit-content; margin: 0 auto; padding: 0 .3em; line-height: 1.32; filter: drop-shadow(0 2px 3px #1a030dcc); }
+.words span { display: block; padding: 0 .1em; background: linear-gradient(100deg, #e9bd68, #fff6d6 40%, #f3d083 65%, #d9a24a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.words p:nth-child(1) { font-size: 10cqw; } .words p:nth-child(2) { font-size: 14cqw; } .words p:nth-child(3) { font-size: 20cqw; line-height: 1.2; left: -8cqw; }
+.words i { position: absolute; top: 50%; left: 0; width: 12cqw; aspect-ratio: 1; margin: -6cqw; opacity: 0; background: radial-gradient(#fff, #ffe39a99 18%, transparent 60%); }
+.motion .words span { clip-path: inset(-20% 100% -20% 0); }
+.motion .stage-couple { opacity: 0; }
+.motion .play .stage-couple { opacity: 1; animation: arrive 1.5s .2s cubic-bezier(.2, .7, .2, 1) backwards; }
+.motion .play .words span { animation: write var(--d) var(--t) cubic-bezier(.45, .1, .5, .95) forwards; }
+.motion .play .words i { animation: pen var(--d) var(--t) cubic-bezier(.45, .1, .5, .95); }
+.motion .spark { animation-name: none; opacity: 0; }
+.motion .play .spark { animation: spark 4s 3.4s ease-in-out infinite backwards; }
+.motion .play .spark.two { animation-delay: 5.2s; }
+@keyframes arrive { from { opacity: 0; transform: translateY(9%); } }
+@keyframes write { to { clip-path: inset(-20% -5% -20% 0); } }
+@keyframes pen { 0% { left: 0; opacity: 0; } 12%, 85% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+/* Whole 9:16 clip. */
+.stage.clip { width: min(80cqw, 420px); aspect-ratio: 9 / 16; border-radius: 50% 50% 10px 10px / 20% 20% 10px 10px; }
+.stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- countdown ---------- */
+.count { margin-top: 8cqw; }
+.tiles { display: flex; justify-content: center; gap: clamp(8px, 2.4cqw, 18px); margin-top: 14px; }
+.tile { width: clamp(62px, 18.5cqw, 112px); }
+.tile-face {
+  position: relative; display: block; overflow: hidden; padding: .1em 0; border-radius: 10px; font-size: clamp(32px, 9.6cqw, 58px); font-weight: 700; line-height: 1.55; color: #fbe6b4;
+  background: linear-gradient(#7d2149, #5f1636 49.5%, #2f0819 50%, #541230 51.5%, #6b1a3e);
+  box-shadow: 0 0 0 2px #c08a3e, 0 0 0 3px #f6dc94, 0 9px 16px #3a0b2077, inset 0 1px 0 #ffffff44;
+}
+.tile-num { display: block; text-shadow: 0 2px 2px #1a030dcc; animation: flip .45s cubic-bezier(.2, .8, .3, 1.2); }
+@keyframes flip { from { transform: perspective(240px) rotateX(80deg); opacity: .2; } }
+.tile-label { display: block; margin-top: 9px; font-size: clamp(14px, 3.9cqw, 20px); font-weight: 500; }
+
+/* ---------- sound button ---------- */
+.music { position: fixed; right: max(14px, calc(50vw - 390px)); bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 6; width: 48px; height: 48px; display: grid; place-items: center; padding: 0; border: 1.5px solid #f6dc94; border-radius: 50%; cursor: pointer; color: #f6dc94; background: #5f1636e6; box-shadow: 0 5px 14px #2a051788; }
+.music.on { animation: hum 2.4s ease-in-out infinite; }
+@keyframes hum { 50% { box-shadow: 0 5px 14px #2a051788, 0 0 0 7px #d9a85a40; } }

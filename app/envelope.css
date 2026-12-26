@@ -1,0 +1,60 @@
+/* Opening envelope. Timeline after a tap:
+   0.0 seal breaks · 0.4 flap lifts · 1.3 card slides up · 2.9 card comes forward, envelope drops · 4.1 fades into the page */
+html { scrollbar-gutter: stable; }
+html.sealed, html.sealed body { overflow: hidden; }
+
+.cover {
+  --s: 1; --x: 0px; --y: 0px; --shift: 0px; --mantra: 4.4cqw;
+  position: fixed; inset: 0; z-index: 10; cursor: pointer; touch-action: none; overflow: hidden; outline: 0; user-select: none;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; color: #f6dc94; text-align: center;
+  background: radial-gradient(circle at 50% 45%, transparent 30%, #1a030dbb 110%), url(/art/silk.webp) center / cover;
+}
+.cover-guest { min-height: 1.6em; padding: 0 20px; font-size: clamp(21px, 6vw, 30px); font-weight: 500; text-shadow: 0 2px 4px #1a030d; }
+.cover-title {
+  font-size: clamp(28px, 8vw, 42px); font-weight: 700; line-height: 1.5;
+  background: linear-gradient(100deg, #d9a85a 20%, #fff3c9 45%, #f0cd80 60%, #d9a85a 85%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 2px 3px #1a030d);
+}
+.cover-tap { margin-top: 4px; font-size: clamp(18px, 5vw, 24px); font-weight: 500; color: #fff0cc; text-shadow: 0 1px 5px #1a030d; animation: glow 2.2s ease-in-out infinite; }
+
+.env { position: relative; width: min(86vw, 460px, 55vh); aspect-ratio: 1.42; }
+.env > div { position: absolute; inset: 0; }
+.env i { display: block; width: 100%; height: 100%; }
+.env .env-back { z-index: 0; border-radius: 6px; background: linear-gradient(#0006, #0002), url(/art/paper.webp) 0 0 / 210px; box-shadow: 0 26px 36px #12020acc; }
+.env .env-pocket { z-index: 2; filter: drop-shadow(0 -2px 3px #4b2a0a88); }
+.env-pocket i { clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%); border-radius: 6px; background: linear-gradient(to top right, transparent 49.6%, #7a552a55 50%, transparent 51.5%) 0 100% / 50% 50% no-repeat, linear-gradient(to top left, transparent 49.6%, #7a552a55 50%, transparent 51.5%) 100% 100% / 50% 50% no-repeat, linear-gradient(#fff3, #6b471f33), url(/art/paper.webp) 0 0 / 210px; }
+.env .env-flap { z-index: 3; filter: drop-shadow(0 4px 4px #4b2a0a99); transform-origin: 50% 0; }
+.env-flap i { clip-path: polygon(0 0, 100% 0, 52% 62%, 50% 63.5%, 48% 62%); border-radius: 6px; background: linear-gradient(#fff6, #6b471f22 62%), url(/art/paper.webp) 0 0 / 210px; }
+.env-seal { position: absolute; z-index: 4; left: 50%; top: 60%; width: 27%; transform: translate(-50%, -50%); filter: drop-shadow(0 5px 5px #2a0510aa); animation: press 2.4s ease-in-out infinite; }
+@keyframes press { 50% { transform: translate(-50%, -50%) scale(1.05); } }
+
+/* The card: a miniature of the real page top, with more paper folded below it. */
+.env .env-letter { z-index: 1; inset: 5% 5% 6%; container-type: inline-size; transform-origin: 50% 0; clip-path: inset(0 0 0 0); }
+.env-letter::before { content: ''; position: absolute; inset: 0 0 auto; height: 460%; background: url(/art/paper.webp) 0 0 / calc(210px / var(--s)); }
+.env-letter::after { content: ''; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px #b98a4a66; }
+.env-letter header { position: relative; }
+.env-letter .mantra { font-size: var(--mantra); }
+.env-letter * { animation-play-state: paused; }
+
+.open { cursor: default; }
+.open .cover-hint, .open .cover-guest { opacity: 0; transition: opacity .35s; }
+.open .env { animation: settle 1.6s 1.2s cubic-bezier(.4, 0, .2, 1) forwards; }
+.open .env-seal { animation: crack .55s ease-in forwards; }
+.open .env-flap { animation: lift 1s .4s cubic-bezier(.5, 0, .3, 1) forwards, drop 1.1s 2.95s cubic-bezier(.5, 0, .8, .4) forwards; }
+.open .env-back, .open .env-pocket { animation: drop 1.1s 2.95s cubic-bezier(.5, 0, .8, .4) forwards; }
+.open .env-letter { animation: rise 1.6s 1.3s cubic-bezier(.45, 0, .2, 1) forwards, forward 1.25s 2.9s cubic-bezier(.5, 0, .15, 1) forwards; will-change: transform; }
+.open .env-letter::after { opacity: 0; transition: opacity .25s 2.85s; }
+.open.cover { animation: blend .55s 4.1s ease forwards; }
+
+@keyframes crack { 30% { transform: translate(-50%, -50%) scale(1.12) rotate(-5deg); opacity: 1; } 100% { transform: translate(-50%, 60%) scale(.9) rotate(24deg); opacity: 0; } }
+@keyframes lift { 0% { transform: perspective(1100px) rotateX(0); z-index: 3; } 50% { z-index: 3; filter: brightness(.8); } 51% { z-index: 0; } 100% { transform: perspective(1100px) rotateX(180deg); z-index: 0; filter: brightness(.88); } }
+@keyframes settle { to { transform: translateY(var(--shift)); } }
+@keyframes rise { to { transform: translateY(-108%); } }
+@keyframes forward {
+  0% { transform: translateY(-108%); z-index: 5; clip-path: inset(0 0 0 0); }
+  100% { transform: translate(var(--x), var(--y)) scale(var(--s)); z-index: 5; clip-path: inset(0 0 -360% 0); }
+}
+@keyframes drop { to { translate: 0 110vh; } }
+@keyframes blend { to { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) { .cover { display: none; } }
