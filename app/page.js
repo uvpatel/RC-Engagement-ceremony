@@ -53,7 +53,7 @@ export default function Page() {
             <div className="reveal">
               <p>અ. સૌ. ભાવનાબેન તથા</p>
               <b>શ્રી પ્રકાશચંદ્ર મગનભાઈ પ્રજાપતિ</b>
-              <p>(પુનાસણ નિવાસી) ના સુપુત્ર</p>
+              <p>(પુનાસણ) ના સુપુત્ર</p>
               <p className="name">ચિ. ચિંતન</p>
             </div>
           </section>
@@ -85,7 +85,6 @@ export default function Page() {
               <p>ગાંભોઈ–ભિલોડા રોડ,</p>
               <p>મુ. પુનાસણ, તા. હિંમતનગર,</p>
               <p>જી. સાબરકાંઠા, ગુજરાત – ૩૮૩૨૪૦.</p>
-              <p className="contact">સંપર્ક: <span className="nowrap"><a href="tel:+919925149240">૯૯૨૫૧૪૯૨૪૦</a> | <a href="tel:+919825149240">૯૮૨૫૧૪૯૨૪૦</a></span></p>
             </div>
             <div className="icons reveal"><Art name="pin" /><Art name="kalash-line" /></div>
             <a className="qr reveal" href={MAP} target="_blank" rel="noreferrer">
@@ -99,6 +98,7 @@ export default function Page() {
             <b>શ્રી પ્રવિણભાઈ નારાયણભાઈ પ્રજાપતિ</b>
             <p>અને સમસ્ત પરિવાર</p>
             <p>મુ. તલોદ, તા. તલોદ, જી. સાબરકાંઠા</p>
+            <p className="contact">સંપર્ક: <span className="nowrap"><a href="tel:+919925149240">૯૯૨૫૧૪૯૨૪૦</a> | <a href="tel:+919825149240">૯૮૨૫૧૪૯૨૪૦</a></span></p>
             <p className="closing">ડિજિટલ આમંત્રણનો સ્વીકાર કરી પ્રસંગની શોભા વધારવા વિનંતી.</p>
           </section>
         </div>

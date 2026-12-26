@@ -99,7 +99,7 @@ h2::before, h2::after { content: '•••'; color: var(--gold-2); font-size: .
 .venue { margin-top: 9cqw; display: grid; gap: 24px; align-items: center; justify-items: center; }
 .venue b { font-size: 1.15em; }
 .nowrap { white-space: nowrap; }
-.venue a { text-decoration-color: #c08a3e88; text-underline-offset: 4px; }
+.venue a, .contact a { text-decoration-color: #c08a3e88; text-underline-offset: 4px; }
 .icons { display: flex; gap: 34px; align-items: center; }
 .icons img { width: 46px; }
 .icons img:first-child { animation: hop 2.4s ease-in-out infinite; }
@@ -175,8 +175,8 @@ h2::before, h2::after { content: '•••'; color: var(--gold-2); font-size: .
   .event h2::before, .event h2::after { margin: 0 .6cqw; font-size: .45em; letter-spacing: 0; }
 
   .venue { grid-template-columns: 1fr 8cqw 31cqw; gap: 2.5cqw; }
-  .venue .contact { font-size: 3.25cqw; white-space: nowrap; }
-  .venue a[href^='tel'] { display: inline-block; padding: 9px 0; white-space: nowrap; }
+  .contact { white-space: nowrap; }
+  .contact a[href^='tel'] { display: inline-block; padding: 9px 0; white-space: nowrap; }
   .icons { flex-direction: column; gap: 5cqw; }
   .icons img { width: 7.5cqw; }
   .qr img { width: 27cqw; padding: 3px; border-radius: 9px; box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--gold-2), 0 8px 18px #8a653033; }
